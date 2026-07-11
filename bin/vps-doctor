@@ -1,6 +1,54 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+BIN_DIR="$(dirname "$(realpath ${BASH_SOURCE[0]})")"
+
+source "$BIN_DIR/../lib/output.sh"
+
 main() {
-    
+    echo "VPS Doctor Report"
+    echo "================="
+
+    print_ok "TESTING the file."
 }
+
+main
+
+
+
+# Example Result
+# VPS Doctor Report
+# =================
+
+# System
+# - Hostname: server-01
+# - OS: Ubuntu 24.04
+# - Uptime: 12 days
+# - Load average: OK
+
+# Resources
+# - Disk usage: 68% OK
+# - Memory usage: 74% WARNING
+# - Swap: Enabled
+
+# Network
+# - Public IP: detected
+# - Open ports: 22, 80, 443
+# - Firewall: UFW active
+
+# Docker
+# - Docker installed: yes
+# - Docker running: yes
+# - Containers running: 8
+# - Unhealthy containers: 1
+
+# Security
+# - Root SSH login: disabled
+# - Password SSH login: disabled
+# - Fail2Ban: installed
+# - Automatic updates: enabled
+
+# Backups
+# - Backup directory exists: yes
+# - Last backup: 2026-07-03
+# - Backup age: OK
