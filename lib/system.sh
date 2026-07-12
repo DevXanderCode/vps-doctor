@@ -29,8 +29,20 @@ get_cpu_count() {
     fi
 }
 
-read -r load1 load5 load15 <<< "$(get_load_avg)"
-cpu_count=$(get_cpu_count)
+
+
+get_load_average_status() {
+    read -r local load1 load5 load15 <<< "$(get_load_avg)"
+    local cpu_count=$(get_cpu_count)
+
+    is_cpu_threshold=$(awk -v load="$load1" -v cpu="$cpu_count" 'BEGIN {print (load > cpu) ? 1 : 0}')
+
+    if (( $is_cpu_threshold == 0 )); then
+        print_ok "- Load average: OK (1min: $load1, $cpu_count cores)"
+    else
+        print_warning "- Load average: Warning (1min: $load1 exceed $cpu_count cores)"
+    fi
+}
 
 
 system() {
@@ -40,6 +52,7 @@ system() {
     get_hostname
     get_os
     get_uptime
+    get_load_average_status
 }
 
 # System
