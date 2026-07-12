@@ -2,14 +2,16 @@
 set -euo pipefail
 
 BIN_DIR="$(dirname "$(realpath ${BASH_SOURCE[0]})")"
+LIB_DIR="$BIN_DIR/../lib"
 
-source "$BIN_DIR/../lib/output.sh"
+source "$LIB_DIR/output.sh"
+source "$LIB_DIR/system.sh"
 
 main() {
-    echo "VPS Doctor Report"
-    echo "================="
-
-    print_ok "TESTING the file."
+    print_title "VPS Doctor Report"
+    print_divider
+    print_space
+    system
 }
 
 main

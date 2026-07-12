@@ -18,8 +18,30 @@ else
     MAGENTA="" CYAN="" WHITE=""
 fi
 
+print_title() {
+    echo "${BOLD}$*${RESET}"
+}
+
+print_divider() {
+    echo "======================================="
+}
+
+print_info() {
+    echo "- $*"
+}
+
 print_ok() {
     echo "${GREEN}$*${RESET}"
 }
 
-print_ok "STATUS: OK"
+print_warning() {
+    echo "${YELLOW}$*${RESET}"
+}
+
+print_error() {
+    echo "${RED}$*${RESET}"
+}
+
+print_space() {
+    echo -e "\n"
+}
