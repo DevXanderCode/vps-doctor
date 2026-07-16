@@ -6,12 +6,17 @@ LIB_DIR="$BIN_DIR/../lib"
 
 source "$LIB_DIR/output.sh"
 source "$LIB_DIR/system.sh"
+source "$LIB_DIR/resources.sh"
 
 main() {
     print_title "VPS Doctor Report"
     print_divider
+
     print_space
     system
+
+    print_space
+    resources
 }
 
 main

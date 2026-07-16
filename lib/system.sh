@@ -1,3 +1,7 @@
+get_os_name() {
+   echo $(uname -s)
+}
+
 get_hostname() {
     print_info "Hostname:  $(hostname)"
 }
@@ -54,9 +58,3 @@ system() {
     get_uptime
     get_load_average_status
 }
-
-# System
-# - Hostname: server-01
-# - OS: Ubuntu 24.04
-# - Uptime: 12 days
-# - Load average: OK
