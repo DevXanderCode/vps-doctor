@@ -14,6 +14,11 @@ get_disk_usage() {
         return 1
     fi
 
+    if (( disk_usage_percent <= 70 )); then
+        print_ok "Disk Usage: OK (Total disk capacity used: $disk_usage_percent)"
+
+    fi
+
 
     echo "disk usage percent:$disk_usage_percent"
 }
