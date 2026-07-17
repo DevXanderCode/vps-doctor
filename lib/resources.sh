@@ -58,10 +58,29 @@ get_memory_usage() {
     fi
 }
 
+check_swap() {
+    local is_swap_enabled
+    case "$(uname -s)" in
+        Linux)
+            is_swap_enabled=$(free | awk '/Swap:/ {print (($2 > 0) ? "Enabled" : "Disabled")}') ;;
+        Darwin)
+            is_swap_enabled=$(sysctl -n vm.swapusage | awk '{
+            gsub("M","",$3);
+            print (($3 > 0)? "Enabled": "Disabled")}') ;;
+        *)
+            is_swap_enabled="Undefined"
+            print_error "Unsupported Platform"
+            return 1 ;;
+    esac
+
+    print_info "Swap: $is_swap_enabled"
+}
+
 resources() {
     print_title "Resources"
     get_disk_usage
     get_memory_usage
+    check_swap
 }
 
 
