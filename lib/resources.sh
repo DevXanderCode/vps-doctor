@@ -49,7 +49,13 @@ get_memory_usage() {
             return 1 ;;
     esac
 
-    echo "memory used percentage: ${mem_usage_percent}"
+    if (( mem_usage_percent <= MEM_THRESHOLD_WARNING )); then
+        print_ok "- Memory usage:  $mem_usage_percent% OK"
+    elif (( mem_usage_percent > MEM_THRESHOLD_WARNING )); then
+        print_warning "- Memory usage: $mem_usage_percent% WARNING"
+    else
+        print_error "- Memory usage: $mem_usage_percent% BAD"
+    fi
 }
 
 resources() {
