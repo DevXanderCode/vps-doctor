@@ -23,9 +23,39 @@ get_disk_usage() {
     fi
 }
 
+get_memory_usage() {
+    local MEM_THRESHOLD_WARNING=70
+    local MEM_THRESHOLD_BAD=90
+    local mem_usage_percent
+
+    case "$(uname -s)" in
+        Linux)
+            mem_usage_percent = $(free | awk '/Mem/ {printf "%.0f" $3/$2*100}');;
+        Darwin)
+            mem_usage_percent=$(vm_stat | awk '
+            /Pages free:/ {gsub("\\.","",$3); free=$3}
+            /Pages active:/ {gsub("\\.","",$3); active=$3}
+            /Pages inactive:/ {gsub("\\.","",$3); inactive=$3}
+            /Pages wired down:/ {gsub("\\.","",$3); wired=$3}
+            /Pages occupied by compressor:/ {gsub("\\.","",$3); compressed=$3}
+            END {used=active+wired+compressed;
+            total=free+active+inactive+wired+compressed
+            printf "%.0f", (used/total*100)
+            }
+            ') ;;
+        *)
+            mem_usage_percent=0
+            print_error "Unsupported Platform"
+            return 1 ;;
+    esac
+
+    echo "memory used percentage: ${mem_usage_percent}"
+}
+
 resources() {
     print_title "Resources"
     get_disk_usage
+    get_memory_usage
 }
 
 

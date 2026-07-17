@@ -51,7 +51,6 @@ get_load_average_status() {
 
 system() {
     print_title "System"
-    print_divider 
 
     get_hostname
     get_os
