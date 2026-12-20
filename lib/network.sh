@@ -7,6 +7,16 @@ get_ip_status() {
 }
 
 get_firewall_status() {
+    if ! command -v ufw >/dev/null 2>&1; then
+        print_info "UFW inactive"
+        exit 0
+    fi
+    if sudo ufw status >/dev/null 2>&1; then
+        print_info "UFW active"
+    else 
+        print_info "UFW inactive"
+    fi
+
     if command -v ufw >/dev/null 2>&1; then
         if sudo ufw status >/dev/null 2>&1; then
             print_info "UFW active"
